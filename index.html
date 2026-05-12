@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokyo Life</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial; }
+
+body { background:#f4f4f4; }
+
+/* NAV */
+nav {
+    background:#222;
+    color:#fff;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav ul { display:flex; list-style:none; }
+nav ul li { margin-left:20px; }
+
+nav a {
+    color:white;
+    text-decoration:none;
+    position:relative;
+}
+
+/* hover underline animation */
+nav a::after {
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    background:#ffcc00;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+nav a:hover::after { width:100%; }
+
+/* button animation */
+button {
+    padding:6px 12px;
+    background:#ffcc00;
+    border:none;
+    cursor:pointer;
+    transition:0.2s;
+}
+button:hover { transform:scale(1.1); }
+button:active { transform:scale(0.95); }
+
+/* HERO */
+.hero {
+    background:url("https://images.unsplash.com/photo-1549692520-acc6669e2f0c") center/cover;
+    height:300px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.hero h2 {
+    background:rgba(0,0,0,0.5);
+    padding:10px;
+    border-radius:5px;
+    animation: fadeIn 1.5s ease;
+}
+
+/* GRID */
+.container {
+    padding:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card {
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:all 0.6s ease;
+}
+
+/* hover nâng card */
+.card:hover {
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* CONTACT */
+.contact {
+    margin:20px;
+    padding:30px;
+    background:white;
+    border-radius:10px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.6s;
+}
+
+.contact input, .contact textarea {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    background:#222;
+    color:white;
+    padding:15px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(-20px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+/* SHOW CLASS */
+.show {
+    opacity:1 !important;
+    transform:translateY(0) !important;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Tokyo Life</h1>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Study</a></li>
+        <li><a href="#">Work</a></li>
+    </ul>
+    <button onclick="toggleLang()">🌐</button>
+</nav>
+
+<div class="hero">
+    <h2 id="title">Cuộc sống tại Tokyo</h2>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h3 id="intro-title">Giới thiệu</h3>
+        <p id="intro-text">Tokyo là thành phố hiện đại và phát triển.</p>
+    </div>
+
+    <div class="card">
+        <h3 id="study-title">Học tập</h3>
+        <p id="study-text">Nhiều trường đại học chất lượng cao.</p>
+    </div>
+
+    <div class="card">
+        <h3 id="work-title">Làm việc</h3>
+        <p id="work-text">Cơ hội việc làm đa dạng.</p>
+    </div>
+</div>
+
+<div class="contact">
+    <h2 id="contact-title">Liên hệ</h2>
+    <input type="text" id="name" placeholder="Tên của bạn">
+    <input type="email" id="email" placeholder="Email">
+    <textarea rows="5" id="message" placeholder="Nội dung"></textarea>
+    <button id="send-btn">Gửi</button>
+</div>
+
+<footer>
+    <p>© 2026 Tokyo Life</p>
+</footer>
+
+<script>
+// LANGUAGE
+let isVietnamese = true;
+
+function toggleLang() {
+    if (isVietnamese) {
+        document.getElementById("title").innerText = "東京での生活";
+        document.getElementById("intro-title").innerText = "紹介";
+        document.getElementById("intro-text").innerText = "東京は近代的な都市です。";
+
+        document.getElementById("study-title").innerText = "勉強";
+        document.getElementById("study-text").innerText = "良い大学がたくさんあります。";
+
+        document.getElementById("work-title").innerText = "仕事";
+        document.getElementById("work-text").innerText = "仕事の機会が多いです。";
+
+        document.getElementById("contact-title").innerText = "お問い合わせ";
+        document.getElementById("send-btn").innerText = "送信";
+
+    } else {
+        document.getElementById("title").innerText = "Cuộc sống tại Tokyo";
+        document.getElementById("intro-title").innerText = "Giới thiệu";
+        document.getElementById("intro-text").innerText = "Tokyo là thành phố hiện đại và phát triển.";
+
+        document.getElementById("study-title").innerText = "Học tập";
+        document.getElementById("study-text").innerText = "Nhiều trường đại học chất lượng cao.";
+
+        document.getElementById("work-title").innerText = "Làm việc";
+        document.getElementById("work-text").innerText = "Cơ hội việc làm đa dạng.";
+
+        document.getElementById("contact-title").innerText = "Liên hệ";
+        document.getElementById("send-btn").innerText = "Gửi";
+    }
+
+    isVietnamese = !isVietnamese;
+}
+
+// SCROLL ANIMATION
+const elements = document.querySelectorAll('.card, .contact');
+
+function showOnScroll() {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    elements.forEach(el => {
+        const boxTop = el.getBoundingClientRect().top;
+
+        if (boxTop < triggerBottom) {
+            el.classList.add('show');
+        }
+    });
+}
+
+window.addEventListener('scroll', showOnScroll);
+showOnScroll();
+</script>
+
+</body>
+</html>
